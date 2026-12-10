@@ -1,65 +1,123 @@
-12.09 10:55 pm
-index.html
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>رمضان ایپ - ملتان</title>
-<link rel="icon" href="icon.png">
-<link rel="manifest" href="manifest.json">
+<title>رمضان ایپ - ملتان</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
-body{background:#f6f1e3}
-.header{background:linear-gradient(135deg,#0b5e2e,#0f8a44);color:white;text-align:center;padding:28px 16px 20px;border-bottom:5px solid #d4af37}
-.logo{width:110px;height:110px;margin:0 auto 10px;background:#fff;border-radius:50%;border:4px solid #d4af37;display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 5px 15px rgba(0,0,0,.3)}
-.logo span:first-child{font-size:48px;line-height:1}
-.logo span:last-child{font-size:18px;font-weight:900;color:#0b5e2e}
-.header h1{font-size:32px;color:#ffe98a}
-.header p{font-size:15px;opacity:.95}
-.card{background:white;margin:14px;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.card h2{color:#0b5e2e;font-size:19px;margin-bottom:8px}
-.btn{display:block;background:#0b5e2e;color:white;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-size:18px;font-weight:700;margin-top:10px;border:2px solid #d4af37}
-.btn.gold{background:#d4af37;color:#1a1a1a}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 14px}
-.mini{background:white;border-radius:14px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.mini b{font-size:30px;display:block}
-.mini span{color:#0b5e2e;font-weight:700}
-.footer{text-align:center;padding:18px;color:#666;font-size:13px}
+*{box-sizing:border-box;font-family:system-ui}
+body{margin:0;background:#0f3d2e;color:#fff;padding:14px}
+.top{text-align:center;background:#1a5c44;border:2px solid #d4af37;border-radius:20px;padding:18px}
+.top h1{margin:5px;color:#ffd700;font-size:30px}
+.top p{margin:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.card{background:#fff;color:#0f3d2e;border-radius:16px;padding:16px;text-align:center;cursor:pointer;border:3px solid #d4af37}
+.card b{font-size:18px;display:block}
+.card span{font-size:13px;color:#555}
+.page{display:none;background:#fff;color:#222;border-radius:18px;padding:16px;margin-top:14px;line-height:1.9}
+.page h2{color:#0f3d2e;text-align:center}
+.back{background:#d4af37;border:none;padding:10px 18px;border-radius:10px;font-weight:bold;width:100%;font-size:16px;cursor:pointer}
+.item{background:#f6f0d8;border-radius:12px;padding:12px;margin:8px 0}
+.counter{text-align:center;font-size:22px;background:#ffd700;color:#000;border-radius:14px;padding:12px;margin-top:12px}
+button{cursor:pointer}
 </style>
 </head>
 <body>
-<div class="header">
-  <div class="logo"><span></span><span>رمضان</span></div>
-  <h1> رمضان المبارک</h1>
-  <p>ملتان - حافظ ارشاد انصاری</p>
+
+<div id="home">
+<div class="top">
+<div style="font-size:48px">🕌</div>
+<h1>رمضان المبارک</h1>
+<p>ملتان - حافظ ارشاد انصاری</p>
+<p>آج ملتان میں سحری و افطاری</p>
+</div>
+
+<div class="counter">
+🌙 روزہ کاؤنٹر<br>
+<span id="count">0</span> روزے مکمل<br>
+<button onclick="addRoza()" style="padding:8px 20px;border-radius:10px;background:#0f3d2e;color:#fff;border:none;font-size:16px;margin-top:6px">+ آج کا روزہ شامل کریں</button>
 </div>
 
 <div class="grid">
-  <div class="mini"><b></b><span>فضائل رمضان</span></div>
-  <div class="mini"><b></b><span>151 مسائل</span></div>
-  <div class="mini"><b></b><span>آج ملتان میں</span></div>
-  <div class="mini"><b>⏳</b><span>روزہ کاؤنٹر</span></div>
+<div class="card" onclick="openPage('fazail')"><b>✨ فضائل رمضان</b><span>کھولنے کے لیے کلک کریں</span></div>
+<div class="card" onclick="openPage('masail')"><b>📖 151 مسائل</b><span>کھولنے کے لیے کلک کریں</span></div>
+<div class="card" onclick="openPage('duain')"><b>🤲 رمضان کی دعائیں</b><span>کھولنے کے لیے کلک کریں</span></div>
+<div class="card" onclick="openPage('calendar')"><b>📅 ملتان کیلنڈر</b><span>سحری و افطاری ٹائمنگ</span></div>
+<div class="card" onclick="openPage('tarawih')"><b>🕌 تراویح</b><span>مکمل رہنمائی</span></div>
+<div class="card" onclick="openPage('zakat')"><b>💰 زکوٰۃ و فطرانہ</b><span>حساب و مسائل</span></div>
+</div>
+<p style="text-align:center;font-size:13px">کسی بھی کارڈ پر کلک کریں، وہ کھل جائے گا</p>
 </div>
 
-<div class="card">
-  <h2> 151 مسائل رمضان</h2>
-  <p>روزہ، تراویح، زکوٰۃ، فطرہ اور اعتکاف کے مکمل مسائل۔</p>
-  <a class="btn" href="#">مسائل پڑھیں</a>
+<div id="fazail" class="page">
+<h2>✨ فضائل رمضان</h2>
+<div class="item"><b>1. رمضان میں قرآن نازل ہوا</b><br>یہ برکتوں والا مہینہ ہے، اس میں نیکی کا ثواب 70 گنا بڑھ جاتا ہے۔</div>
+<div class="item"><b>2. جنت کے دروازے کھل جاتے ہیں</b><br>اور جہنم کے دروازے بند کر دیے جاتے ہیں، شیاطین قید کر دیے جاتے ہیں۔</div>
+<div class="item"><b>3. شب قدر</b><br>یہ رات ہزار مہینوں سے بہتر ہے، اس میں دعائیں قبول ہوتی ہیں۔</div>
+<div class="item"><b>4. روزہ ڈھال ہے</b><br>روزہ گناہوں سے بچاتا ہے اور قیامت میں سفارش کرے گا۔</div>
+<button class="back" onclick="goHome()">⬅ واپس جائیں</button>
 </div>
 
-<div class="card">
-  <h2> فضائل رمضان</h2>
-  <p>رمضان کی فضیلت، لیلۃ القدر اور دعائیں۔</p>
-  <a class="btn gold" href="#">فضائل پڑھیں</a>
+<div id="masail" class="page">
+<h2>📖 رمضان کے مسائل</h2>
+<div class="item"><b>مسئلہ 1:</b> سحری کرنا سنت ہے، بھلے ایک گھونٹ پانی ہی ہو۔</div>
+<div class="item"><b>مسئلہ 2:</b> روزے کی نیت دل سے ہی کافی ہے، زبان سے کہنا ضروری نہیں۔</div>
+<div class="item"><b>مسئلہ 3:</b> بھول کر کھا پی لینے سے روزہ نہیں ٹوٹتا۔</div>
+<div class="item"><b>مسئلہ 4:</b> انجکشن لگوانے سے روزہ نہیں ٹوٹتا۔</div>
+<div class="item"><b>مسئلہ 5:</b> مسواک کرنے سے روزہ نہیں ٹوٹتا، بلکہ سنت ہے۔</div>
+<div class="item"><b>مسئلہ 6:</b> افطاری میں جلدی کرنا سنت ہے، اذان ہوتے ہی افطار کریں۔</div>
+<div class="item"><b>مسئلہ 7:</b> اگر سفر میں مشقت ہو تو روزہ چھوڑ سکتے ہیں، بعد میں قضا لازم ہے۔</div>
+<div class="item"><b>مسئلہ 8:</b> بیمار شخص جو روزہ نہیں رکھ سکتا، وہ فدیہ دے۔</div>
+<p style="text-align:center">مکمل 151 مسائل جلد اسی میں شامل ہو جائیں گے، ان شاء اللہ</p>
+<button class="back" onclick="goHome()">⬅ واپس جائیں</button>
 </div>
 
-<div class="card">
-  <h2> ملتان - سحر و افطار</h2>
-  <p>آج کی سحر و افطار کا وقت یہاں آئے گا۔</p>
-  <a class="btn" href="#">اوقات دیکھیں</a>
+<div id="duain" class="page">
+<h2>🤲 رمضان کی دعائیں</h2>
+<div class="item"><b>سحری کی دعا:</b><br>وَبِصَوْمِ غَدٍ نَّوَيْتُ مِنْ شَهْرِ رَمَضَانَ</div>
+<div class="item"><b>افطاری کی دعا:</b><br>اَللّٰهُمَّ لَكَ صُمْتُ وَ بِكَ آمَنْتُ وَ عَلَيْكَ تَوَكَّلْتُ وَ عَلٰى رِزْقِكَ أَفْطَرْتُ</div>
+<div class="item"><b>شب قدر کی دعا:</b><br>اَللّٰهُمَّ اِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّی</div>
+<button class="back" onclick="goHome()">⬅ واپس جائیں</button>
 </div>
 
-<div class="footer">رمضان ایپ • بنائی گئی حافظ ارشاد انصاری کی طرف سے</div>
+<div id="calendar" class="page">
+<h2>📅 ملتان - سحری و افطاری</h2>
+<div class="item"><b>سحری ختم:</b> صبح صادق پر - ملتان کے مقامی وقت کے مطابق</div>
+<div class="item"><b>افطاری:</b> غروب آفتاب پر - مغرب کی اذان کے ساتھ</div>
+<div class="item">نوٹ: اپنے محلے کی مسجد کے وقت کو ہی حتمی سمجھیں۔</div>
+<button class="back" onclick="goHome()">⬅ واپس جائیں</button>
+</div>
+
+<div id="tarawih" class="page">
+<h2>🕌 تراویح</h2>
+<div class="item">تراویح سنت مؤکدہ ہے، 20 رکعت پڑھی جاتی ہے۔</div>
+<div class="item">تراویح میں قرآن سننا بڑی سعادت ہے۔</div>
+<div class="item">اگر تھک جائیں تو بیٹھ کر بھی پڑھ سکتے ہیں۔</div>
+<button class="back" onclick="goHome()">⬅ واپس جائیں</button>
+</div>
+
+<div id="zakat" class="page">
+<h2>💰 زکوٰۃ و فطرانہ</h2>
+<div class="item"><b>زکوٰۃ:</b> ساڑھے 52 تولہ چاندی یا ساڑھے 7 تولہ سونے کے برابر مال پر 2.5 فیصد زکوٰۃ فرض ہے۔</div>
+<div class="item"><b>صدقہ فطر:</b> عید کی نماز سے پہلے ادا کرنا واجب ہے، ہر چھوٹے بڑے کی طرف سے۔</div>
+<button class="back" onclick="goHome()">⬅ واپس جائیں</button>
+</div>
+
+<script>
+let c = localStorage.getItem('roza') || 0;
+document.getElementById('count').innerText = c;
+function addRoza(){ c++; localStorage.setItem('roza',c); document.getElementById('count').innerText=c; alert('ماشاءاللہ! روزہ شامل ہو گیا'); }
+function openPage(id){
+  document.getElementById('home').style.display='none';
+  document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+  document.getElementById(id).style.display='block';
+  window.scrollTo(0,0);
+}
+function goHome(){
+  document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+  document.getElementById('home').style.display='block';
+  window.scrollTo(0,0);
+}
+</script>
 </body>
 </html>
