@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رمضان ایپ - ملتان - 173 مسائل</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#0B3D2E">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0f3d2e;color:#fff;padding-bottom:30px}
+header{background:#0a2e22;padding:18px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:24px}header p{margin:5px 0 0;opacity:.85;font-size:13px}
+header img{width:95px;height:95px;border-radius:22px;border:2px solid #c9a227;object-fit:cover;margin-bottom:8px;background:#fff}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#fff;position:sticky;top:155px;z-index:10}
+nav button{white-space:nowrap;border:0;padding:10px 14px;border-radius:20px;background:#e8f5e9;font-weight:bold;cursor:pointer}
+nav button.active{background:#0f3d2e;color:#fff}
+section{display:none;padding:16px;max-width:850px;margin:auto}section.active{display:block}
+.card{background:#fff;color:#222;border-radius:16px;padding:16px;margin-bottom:12px;line-height:1.9}
+.card h3{margin:0 0 8px;color:#0f3d2e}.card h4{margin:12px 0 6px;color:#0f3d2e}
+table{width:100%;border-collapse:collapse;background:#fff;color:#222;border-radius:12px;overflow:hidden}
+th,td{padding:9px;text-align:center;border-bottom:1px solid #eee;font-size:14px}th{background:#0f3d2e;color:#fff}
+input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc;font-size:16px}
+.btn{width:100%;padding:13px;background:#c9a227;border:0;border-radius:12px;font-weight:bold;font-size:17px;cursor:pointer}
+.result{background:#fffbe6;padding:14px;border-radius:12px;color:#222;margin-top:10px;font-weight:bold}
+.duas{font-size:19px;line-height:2.1}.small{font-size:13px;opacity:.8}
+.m{background:#fff;color:#222;border-radius:12px;padding:12px;margin-bottom:10px;cursor:pointer;line-height:1.9}
+.m b{color:#0f3d2e}.m p{display:none;margin:8px 0 0}.m.open p{display:block}
+.num{background:#0f3d2e;color:#fff;padding:2px 8px;border-radius:20px;font-size:12px}
+.chip{display:inline-block;background:#e8f5e9;color:#0f3d2e;padding:7px 12px;border-radius:20px;margin:3px;cursor:pointer;font-weight:bold;font-size:13px}.chip.on{background:#c9a227;color:#000}
+</style>
+</head>
+<body>
+<header><img src="icon.png" alt="Ramzan App Logo"><h1>🌙 رمضان المبارک ایپ - ملتان</h1><p>آپ والے 151 + اضافی 22 = کل 173 مسائل | طالب دعا محمد ارشاد انصاری</p></header>
+<nav>
+<button onclick="show('home')" class="active">🏠 ہوم</button>
+<button onclick="show('masail')">📚 مسائل 173</button>
+<button onclick="show('fazail')">✨ فضائل رمضان</button>
+<button onclick="show('roza')">🌙 روزوں کے فضائل</button>
+<button onclick="show('duain')">🤲 دعائیں</button>
+<button onclick="show('quran')">📖 فضائل قرآن</button>
+<button onclick="show('guzaarein')">📋 رمضان کیسے گزاریں</button>
+<button onclick="show('baad')">🔄 رمضان کے بعد</button>
+<button onclick="show('calendar')">🗓️ کیلنڈر ملتان</button>
+<button onclick="show('calc')">🧮 کیلکولیٹر</button>
+<button onclick="show('paray')">📖 30 پارے</button>
+</nav>
+<section id="home" class="active">
+<div class="card"><h3>آج ملتان میں</h3><p>رمضان 2027 متوقع آغاز: <b>9 فروری 2027، منگل</b><br>پہلا روزہ: سحری <b>5:38 AM</b> | افطار <b>5:57 PM</b><br>عید الفطر متوقع: <b>10 / 11 مارچ 2027</b><br><span class="small">اوقات چاند دیکھنے پر ایک دن آگے پیچھے ہو سکتے ہیں۔ اپنی مسجد کے اوقات کو ترجیح دیں۔</span></p></div>
+<div class="card"><h3>روزہ کاؤنٹر</h3><p>رکھے گئے روزے: <span id="rozaCount">0</span> / 30</p><button class="btn" onclick="addRoza()">+ آج کا روزہ مکمل ہوا</button><br><button onclick="resetRoza()" style="margin-top:8px;padding:8px 14px;border-radius:8px">ری سیٹ</button></div>
+<div class="card" style="text-align:center"><h3>📤 ایپ شیئر کریں - ثواب کمائیں</h3><p>اس نیک کام کو دوسروں تک پہنچائیں</p><a href="https://wa.me/?text=Ramzan%20App%20Multan%20-%20173%20Masail%20https%3A%2F%2Fmuft-hafizirshadansari0-netizen.github.io%2FRamzan-app" target="_blank" style="display:block;background:#25D366;color:#fff;padding:13px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:17px">💚 WhatsApp پر شیئر کریں</a></div>
+<div class="card"><h3>جلدی لنک</h3><p>👉 صدقہ فطر 2026: گندم 250، جو 950، کھجور 1750، کشمش 4200 روپے<br>👉 لیلۃ القدر کی دعا دعاؤں والے سیکشن میں ہے<br>👉 روزانہ 3 کام: 1 پارہ قرآن + 100 استغفار + 1 غریب کی مدد</p></div>
+</section>
+<section id="masail">
+<div class="card"><h3>📚 کل 173 مسائل - آپ والے 151 + اضافی 22</h3><p class="small">آپ والے 1 سے 151 تک، اور 152 سے 173 تک اضافی والے ہیں۔</p><input id="s" placeholder="🔍 تلاش کریں... مثال: انجکشن، قے، زکوٰۃ، شوال" oninput="renderM()"><div id="chips" style="margin-top:10px"></div><p id="mcount" class="small"></p></div>
+<div id="mlist"></div>
+</section>
+<section id="fazail"><div class="card"><h3>✨ فضائل رمضان المبارک</h3><p>• رمضان میں جنت کے دروازے کھول دیے جاتے ہیں، جہنم کے بند کر دیے جاتے ہیں<br>• اس میں ایک رات لیلۃ القدر ہے جو ہزار مہینوں سے بہتر ہے<br>• روزہ دار کے لیے دو خوشیاں ہیں: افطار کے وقت اور اپنے رب سے ملاقات کے وقت<br>• رمضان کے پہلے عشرے میں رحمت، دوسرے میں مغفرت، تیسرے میں جہنم سے نجات ہے<br>• جو ایمان و احتساب کے ساتھ رمضان کے روزے رکھے، اس کے پچھلے گناہ معاف ہو جاتے ہیں<br>• رمضان میں نفل کا ثواب فرض کے برابر اور فرض کا ثواب 70 گنا بڑھ جاتا ہے</p></div></section>
+<section id="roza"><div class="card"><h3>🌙 روزوں کے فضائل</h3><p>• روزہ صرف اللہ کے لیے ہے اور اس کا بدلہ اللہ خود دے گا<br>• جنت میں ایک دروازہ "ریان" ہے، اس سے صرف روزہ دار داخل ہوں گے<br>• روزہ دار کی دو خوشیاں: افطار کے وقت اور رب سے ملاقات کے وقت<br>• روزہ جہنم کی آگ سے بچانے والی ڈھال ہے<br>• روزہ دار کے منہ کی بو اللہ کے نزدیک مشک سے زیادہ پسندیدہ ہے<br>• روزہ دار کی افطار کے وقت کی دعا رد نہیں کی جاتی</p><h4>💪 روزوں کے فائدے</h4><p><b>روحانی:</b> صبر، نفس پر قابو، اللہ سے تعلق، شکر گزاری<br><b>جسمانی:</b> معدہ کو آرام، فاسد مادے نکلتے ہیں، وزن کنٹرول، شوگر و بلڈ پریشر میں بہتری<br><b>معاشرتی:</b> غریبوں کی بھوک کا احساس، صدقہ کا جذبہ، اتحاد و محبت</p></div></section>
+<section id="duain"><div class="card duas"><h3>🤲 رمضان کی دعائیں</h3><b>سحری کی نیت:</b><br>وَبِصَوْمِ غَدٍ نَّوَيْتُ مِنْ شَهْرِ رَمَضَانَ<br><br><b>افطاری کی دعا:</b><br>اَللّٰهُمَّ لَكَ صُمْتُ وَعَلٰی رِزْقِكَ اَفْطَرْتُ<br><br><b>لیلۃ القدر کی دعا:</b><br>اَللّٰهُمَّ اِنَّکَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّی<br><br><b>مغفرت کی دعا:</b><br>رَبَّنَا ظَلَمْنَا اَنْفُسَنَا وَاِنْ لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَکُوْنَنَّ مِنَ الْخَاسِرِیْنَ<br><br><b>عید کی دعا:</b><br>تَقَبَّلَ اللهُ مِنَّا وَمِنكُم</div></section>
+<section id="quran"><div class="card"><h3>📖 فضائل قرآن</h3><p>• قرآن کا ایک حرف پڑھنے پر دس نیکیاں ملتی ہیں<br>• رمضان میں قرآن نازل ہوا، اسی لیے اس مہینے میں تلاوت کا ثواب کئی گنا بڑھ جاتا ہے<br>• تراویح میں پورا قرآن سننا سنت ہے<br>• قرآن قیامت کے دن اپنے پڑھنے والے کی سفارش کرے گا<br>• بہترین وہ ہے جو قرآن سیکھے اور سکھائے</p></div></section>
+<section id="guzaarein"><div class="card"><h3>📋 رمضان کیسے گزاریں؟</h3><h4>سحری سے پہلے</h4><p>تہجد 2 رکعت، دعا، استغفار</p><h4>سحری</h4><p>سنت کے مطابق سحری، دیر سے سحری سنت ہے، کھجور ضرور رکھیں</p><h4>فجر کے بعد</h4><p>فجر باجماعت
